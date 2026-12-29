@@ -1,0 +1,51 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--no-build",
+        "--project",
+        "backend/src/MediCore.Api",
+        "--launch-profile",
+        "http"
+      ],
+      "port": 5080
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "frontend/apps/web/node_modules/vite/bin/vite.js",
+        "frontend/apps/web",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "api-clinics",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--no-build",
+        "--project",
+        "backend/src/MediCore.Api",
+        "--launch-profile",
+        "clinics"
+      ],
+      "port": 5080
+    },
+    {
+      "name": "mail",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "frontend/scripts/dev-mail.mjs"
+      ],
+      "port": 5026
+    }
+  ]
+}

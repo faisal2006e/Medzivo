@@ -1,0 +1,322 @@
+@import './fonts/fonts.css';
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MEDZIVO — THE DESIGN TOKENS
+
+   The one place a colour, a text size, a corner or a shadow is decided. How
+   they are used, and what the product does not do, is in frontend/DESIGN.md.
+
+   Who it is for: a receptionist with a patient at the desk, a nurse taking
+   vitals, a doctor writing while the patient talks, a technician entering
+   results. They read it all day, often in a hurry. It should feel like a
+   well-kept paper record: white page, dark ink, fine rules, and colour only
+   where something needs a person.
+
+   Four decisions the rest follows from:
+
+   1. INK BLUE is the one accent, and it means "you may act on this": a
+      button, a link, the chosen thing. It is the brand's blue taken down to
+      the blue of a fountain pen; the bright blue and teal stay in the logo.
+   2. The page is WHITE and the frame around it is grey. Sections on a page are
+      separated by space and a rule. A box is drawn only round something that
+      is one object: a table, a form being filled in, a dialog.
+   3. One family in three weights and nine sizes. No capitals for emphasis.
+   4. Shadow means "this floats above the page" and nothing else.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/*
+ * One dark strategy: a `.dark` class on <html>, set by the app, never the
+ * computer's own setting. There is no dark palette yet, so nothing sets it.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * `static`: every token is emitted as a CSS variable whether a utility uses it
+ * or not. The grid and export packages read them from plain CSS and from inline
+ * styles, which Tailwind cannot see.
+ */
+@theme static {
+  /* ── COLOUR ────────────────────────────────────────────────────────────── */
+
+  /* Graphite: text, icons, borders, the frame. 500 is the lightest that may be
+     read (5.7:1 on white); 400 is for icons and never for words. */
+  --color-graphite-50: #f6f7f9;
+  --color-graphite-100: #eff1f4;
+  --color-graphite-200: #e3e7eb;
+  --color-graphite-300: #cdd3da;
+  --color-graphite-400: #8a94a1;
+  --color-graphite-500: #5d6877;
+  --color-graphite-600: #465160;
+  --color-graphite-700: #353f4c;
+  --color-graphite-800: #242c37;
+  --color-graphite-900: #19202a;
+  --color-graphite-950: #10151d;
+
+  /* Pen: ink blue. The accent, and the only colour that means "act on this". */
+  --color-pen-50: #f0f5fa;
+  --color-pen-100: #e0eaf4;
+  --color-pen-200: #c4d6e8;
+  --color-pen-300: #99b7d6;
+  --color-pen-400: #6590bf;
+  --color-pen-500: #3a6ea8;
+  --color-pen-600: #1f4e8c;
+  --color-pen-700: #1a4176;
+  --color-pen-800: #163661;
+  --color-pen-900: #122b4d;
+
+  /* The logo's own colours. For the mark, and the admin portal's frame. */
+  --color-brand-blue: #2563eb;
+  --color-brand-teal: #0db8a5;
+  --color-brand-navy: #0b1f44;
+  --color-brand-slate: #b9c4d6;
+
+  /* Mark: done. Signed, verified, paid, active. */
+  --color-mark-50: #eef7f1;
+  --color-mark-100: #d9ecdf;
+  --color-mark-200: #b6dac3;
+  --color-mark-300: #85c09b;
+  --color-mark-400: #52a272;
+  --color-mark-500: #2e8b57;
+  --color-mark-600: #237548;
+  --color-mark-700: #1b5e3b;
+  --color-mark-800: #174b30;
+  --color-mark-900: #113825;
+
+  /* Flag: waiting for somebody. A draft, a trial, a result to verify. */
+  --color-flag-50: #fdf6e7;
+  --color-flag-100: #faeac6;
+  --color-flag-200: #f2d690;
+  --color-flag-300: #e6bb57;
+  --color-flag-400: #d49b28;
+  --color-flag-500: #c07f13;
+  --color-flag-600: #99620a;
+  --color-flag-700: #7a4a06;
+  --color-flag-800: #5f3b0a;
+  --color-flag-900: #462c0b;
+
+  /* Strike: wrong, dangerous or gone. An allergy, a failure, a deletion. */
+  --color-strike-50: #fdf3f2;
+  --color-strike-100: #fae2df;
+  --color-strike-200: #f3c5c0;
+  --color-strike-300: #e79b94;
+  --color-strike-400: #d7685f;
+  --color-strike-500: #c74339;
+  --color-strike-600: #b3261e;
+  --color-strike-700: #93201a;
+  --color-strike-800: #771c17;
+  --color-strike-900: #571511;
+
+  /* Plum: a second series in a chart, and the grid's "average". Not a status. */
+  --color-plum-50: #f8f4fa;
+  --color-plum-100: #ede3f2;
+  --color-plum-500: #85569b;
+  --color-plum-600: #6c4381;
+  --color-plum-700: #573567;
+  --color-plum-800: #44294f;
+
+  /* The page. */
+  --color-paper: #ffffff;
+  /* Anything drawn on the page or floating over it. */
+  --color-surface: #ffffff;
+  /* The frame: the sidebar, the tab strip, a table's header. */
+  --color-frame: #f6f7f9;
+  /* A control that cannot be changed, a code sample, a quoted value. */
+  --color-inset: #f6f7f9;
+  --color-ink: #16202d;
+
+  /* Rules. `rule` separates; `subtle` separates rows; `strong` outlines a button or a table's
+     search box; `field` (3:1 on white) shows where one can type. */
+  --color-rule: #e0e4e9;
+  --color-rule-subtle: #ebeef1;
+  --color-rule-strong: #c3cad3;
+  --color-field: #8a94a1;
+
+  /* ── TYPE ──────────────────────────────────────────────────────────────── */
+
+  /*
+   * IBM Plex Sans: drawn for machines and forms. Its I, l and 1, and its O and
+   * 0, cannot be mistaken for each other, which in a dose or a record number is
+   * the point. Figures are tabular everywhere (see the app's base styles), so
+   * numbers need no monospaced face; `mono` is for things typed into another
+   * computer: a host name, a key, a path.
+   */
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', monospace;
+
+  /*
+   * Nine sizes. The names are the only sizes a screen uses.
+   *   2xs  a count in a tab, a tick on an axis
+   *   xs   table headings, hints, times
+   *   sm   the working size: tables, controls, menus, labels
+   *   base what somebody reads or writes: notes, dialogs, fields
+   *   md   the heading of a section or a dialog
+   *   lg   a figure, the heading of an empty page
+   *   xl   the title of a screen
+   *   2xl … 4xl  the website only
+   */
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-2xs--line-height: 1.45;
+  --text-xs: 0.75rem; /* 12 */
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.8125rem; /* 13 */
+  --text-sm--line-height: 1.54;
+  --text-base: 0.875rem; /* 14 */
+  --text-base--line-height: 1.57;
+  --text-md: 1rem; /* 16 */
+  --text-md--line-height: 1.5;
+  --text-lg: 1.125rem; /* 18 */
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem; /* 22 */
+  --text-xl--line-height: 1.3;
+  --text-xl--letter-spacing: -0.008em;
+  --text-2xl: 1.75rem; /* 28 */
+  --text-2xl--line-height: 1.25;
+  --text-2xl--letter-spacing: -0.012em;
+  --text-3xl: 2.25rem; /* 36 */
+  --text-3xl--line-height: 1.18;
+  --text-3xl--letter-spacing: -0.018em;
+  --text-4xl: 3rem; /* 48 */
+  --text-4xl--line-height: 1.1;
+  --text-4xl--letter-spacing: -0.022em;
+
+  /* ── SPACE, CORNERS, DEPTH ─────────────────────────────────────────────── */
+
+  --spacing: 4px;
+
+  /* sm a tick box, md a control, lg a table or a panel, xl something floating. */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+
+  /*
+   * Nothing on the page has a shadow. `lg` is a menu, `xl` a dialog; the
+   * smaller ones are for a handle being dragged and a paper preview.
+   */
+  --shadow-xs: 0 1px 1px rgb(16 21 29 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(16 21 29 / 0.08);
+  --shadow-md: 0 1px 2px rgb(16 21 29 / 0.06), 0 2px 6px rgb(16 21 29 / 0.07);
+  --shadow-lg: 0 1px 3px rgb(16 21 29 / 0.08), 0 6px 18px rgb(16 21 29 / 0.11);
+  --shadow-xl: 0 2px 6px rgb(16 21 29 / 0.08), 0 18px 44px rgb(16 21 29 / 0.17);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SHARED BEHAVIOUR
+   ══════════════════════════════════════════════════════════════════════════ */
+
+::selection {
+  background: var(--color-pen-200);
+  color: var(--color-ink);
+}
+
+/*
+ * One focus ring for the whole product, for the keyboard only: showing it to
+ * mouse and touch users trains everyone to ignore it.
+ */
+@layer base {
+  /* In the base layer, so that a field, which draws its own focus, can leave it out. */
+  :focus-visible {
+    outline: 2px solid var(--color-pen-500);
+    outline-offset: 2px;
+  }
+
+  /* Here too: a strip that scrolls sideways may hide its scrollbar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-graphite-300) transparent;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   MOTION
+
+   Only for something that arrives over the page: a menu, a dialog, a drawer, a
+   message. A page itself never animates in; it is simply there. Transform and
+   opacity only, which cost nothing on a clinic's older computer.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/*
+ * A drawer arrives from the edge the script ends at: the right in English, the
+ * left in Urdu. `translateX` cannot know that, so the direction is a property
+ * the RTL rule flips.
+ */
+@keyframes slide-in-end {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-from, 2%));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[dir='rtl'] {
+  --slide-from: -2%;
+}
+
+/*
+ * BACKWARDS, not both: with `both` the last frame is held for ever, and its
+ * `transform: none` is still a transform, which would confine any
+ * `position: fixed` element inside to this box.
+ */
+.animate-rise {
+  animation: rise 0.16s ease-out backwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.12s ease-out both;
+}
+
+/* A page's placeholder: only when the page takes longer than a glance. */
+.animate-late {
+  animation: fade-in 0.12s ease-out 0.2s both;
+}
+
+/* A placeholder while something loads: a flat shape that breathes. */
+/* In a layer, so that a page may give the shape: a circle for a person's picture. */
+@layer components {
+  .skeleton {
+    background: var(--color-graphite-100);
+    border-radius: var(--radius-sm);
+    animation: pulse-soft 1.6s ease-in-out infinite;
+  }
+}
+
+/* None of the motion carries information the still frame does not. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

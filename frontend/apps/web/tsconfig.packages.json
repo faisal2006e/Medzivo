@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // Emits the ported packages' declarations, compiled under THEIR relaxed port-debt
+  // settings (packages/*/tsconfig.json), so the app can consume them as libraries.
+  // Without this, `tsc -p tsconfig.json` type-checks their SOURCE under the app's
+  // strict flags — a file imported into a program is checked with that program's
+  // options, whatever tsconfig sits next to it. See tsconfig.typecheck.json.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "noUncheckedIndexedAccess": false,
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "../../packages",
+    "outDir": "./node_modules/.cache/package-types",
+    "types": []
+  },
+  "include": ["../../packages/data-grid/src", "../../packages/data-export/src"],
+  "exclude": [
+    "../../packages/*/src/**/*.test.ts",
+    "../../packages/*/src/**/*.test.tsx",
+    "../../packages/*/src/__tests__",
+    "../../packages/*/src/test"
+  ]
+}

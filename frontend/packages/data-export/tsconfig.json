@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    /*
+     * Same PORT DEBT as @medicore/data-grid (see packages/PORTING.md § Port
+     * debt): the source was written under `strict: false`; strictness is
+     * ratcheted per file once the regression suite covers it.
+     */
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src", "vitest.config.ts"]
+}

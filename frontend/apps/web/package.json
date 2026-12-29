@@ -1,0 +1,53 @@
+{
+  "name": "@medicore/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.packages.json && tsc -p tsconfig.typecheck.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.packages.json && tsc -p tsconfig.typecheck.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "budgets": "node scripts/check-bundle-budgets.mjs"
+  },
+  "dependencies": {
+    "@medicore/data-export": "workspace:*",
+    "@medicore/data-grid": "workspace:*",
+    "@medicore/theme": "workspace:*",
+    "@hookform/resolvers": "5.9.1",
+    "@tanstack/react-query": "5.102.8",
+    "axios": "1.20.0",
+    "big.js": "7.0.1",
+    "i18next": "26.4.2",
+    "lucide-react": "1.45.0",
+    "qrcode-generator": "1.4.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-hook-form": "7.88.0",
+    "react-i18next": "17.0.14",
+    "react-router": "8.3.1",
+    "zod": "4.6.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@tanstack/react-query-devtools": "5.102.8",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/big.js": "7.0.0",
+    "@types/node": "26.5.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "@vitest/coverage-v8": "5.0.0",
+    "jsdom": "30.0.1",
+    "msw": "2.15.0",
+    "tailwindcss": "4.3.3",
+    "vite": "8.3.0",
+    "vitest": "5.0.0"
+  }
+}

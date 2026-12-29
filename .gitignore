@@ -1,0 +1,43 @@
+# ---- Local PostgreSQL and files for development ----
+.local/
+
+# ---- .NET ----
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+.vs/
+TestResults/
+artifacts/
+coverage/
+*.coverage
+*.trx
+logs/
+**/App_Data/
+backend/src/MediCore.Api/wwwroot/
+backend/src/MediCore.Api/storage/
+appsettings.*.local.json
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+frontend/apps/web/test-results/
+frontend/apps/web/playwright-report/
+.pnpm-store/
+
+# ---- Editors / OS ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+*.pfx

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfbfc" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Medzivo keeps a clinic's patient records, appointments, prescriptions and laboratory results in one place."
+    />
+    <title>Medzivo</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--
+      Installed to a home screen (docs/31): the manifest makes the clinic's address an app with its
+      own icon and no address bar. Apple reads none of the manifest's window settings, so iOS is
+      told separately.
+    -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Medzivo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!--
+      The typeface (IBM Plex Sans) is part of the app and served with it: a clinic's network may have no
+      internet, and the content policy allows no other address. See packages/theme/fonts.
+    -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Medzivo needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

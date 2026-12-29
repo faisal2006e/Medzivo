@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+/*
+ * The typeface, palette, sizes and motion (packages/theme; how they are used: frontend/DESIGN.md).
+ * Every @import must precede other rules.
+ */
+@import '@medicore/theme/tokens.css';
+
+/* Where a prescription's fields stand in one row under their headings: a wide sheet, and a mouse. */
+@custom-variant lines-wide {
+  @media (pointer: fine) {
+    @container (min-width: 50rem) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * The ported grid's own stylesheet (Grid.css + ServerGrid.css + its Theme.css
+ * re-skin), imported exactly ONCE, here (G-13). No component imports grid CSS;
+ * a second import doubles every rule.
+ */
+@import '@medicore/data-grid/styles.css';
+
+/*
+ * Tailwind v4 auto-detects sources from this app only. The ported packages
+ * style themselves with Tailwind utilities too, so without these their classes
+ * are silently absent from the generated CSS (the export modal once rendered
+ * `fixed inset-0` with no positioning at all).
+ */
+@source '../../../../packages/data-grid/src';
+@source '../../../../packages/data-export/src';
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BASE: 14px to read, 13px in tables and controls, 36px fields. Someone works
+   here all day with a mouse and wants another row on screen, not more air. On a
+   touch screen the controls themselves grow (the `pointer-coarse:` utilities).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Arabic-script letters always come from the theme's own Arabic face, whatever the
+   language of the page (packages/theme). In Urdu and Arabic the text is a little larger. */
+
+:root[lang='ur'] body,
+:root[lang='ar'] body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Every figure here sits in a column; proportional digits make it ripple. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* A drawer arrives from the edge it is attached to (logical: mirrored in RTL). */
+@keyframes slide-in-start {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--slide-from, 2%) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-slide-in-end {
+  animation: slide-in-end 0.16s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-slide-in-start {
+  animation: slide-in-start 0.16s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* The grid is re-skinned onto the theme by the package itself
+   (packages/data-grid/src/styles/Theme.css, scoped to .medicore-grid, G-7):
+   nothing about the grid belongs here. */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PRINTING
+   A screen that prints hands its paper to `.print-root`, portalled onto
+   <body>, and the application itself leaves the page: the shell is a
+   fixed-height scroll container, and printing from inside one gives a single
+   clipped screenful. The letter pads print from a
+   frame of their own (features/printing), at the size they were drawn.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: white !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  .print-root {
+    display: block;
+  }
+
+  .print-page {
+    break-after: page;
+    break-inside: avoid;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$comment": "Gzipped kilobytes each screen may download before it draws (scripts/check-bundle-budgets.mjs, docs/17 §4). Set in Phase 7 at about 10 % above the React 19 build: 266 / 301 / 285 / 240 / 27.5 KB; the public website joined in Phase 10.",
+  "firstLoadKb": 290,
+  "backOfficeKb": 315,
+  "largestChunkKb": 265,
+  "cssKb": 32,
+  "patientPortalKb": 330
+}

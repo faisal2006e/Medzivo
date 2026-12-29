@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  // PORT DEBT — see packages/PORTING.md § Port debt, and the note in
+  // packages/data-grid/.oxlintrc.json: the workspace rules apply unchanged,
+  // `no-console` included; only the legacy a11y / React-compiler findings in
+  // the ported export modal are reported as warnings.
+  "extends": ["../../.oxlintrc.json"],
+  "rules": {
+    "jsx-a11y/no-static-element-interactions": "warn",
+    "jsx-a11y/click-events-have-key-events": "warn",
+    "jsx-a11y/mouse-events-have-key-events": "warn",
+    "jsx-a11y/control-has-associated-label": "warn",
+    "jsx-a11y/label-has-associated-control": "warn",
+    "jsx-a11y/no-noninteractive-element-interactions": "warn",
+    "jsx-a11y/no-autofocus": "warn",
+    "react/set-state-in-effect": "warn",
+    "react/refs": "warn",
+    "react/purity": "warn",
+    "react/immutability": "warn",
+    "react/globals": "warn"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  // PORT DEBT — see packages/PORTING.md § Port debt.
+  //
+  // The workspace rules apply unchanged (`extends`), including `no-console`
+  // (H-1) and `react-hooks/rules-of-hooks` as errors. Only these rules are
+  // reported as WARNINGS here, because every hit is in UI carried over from
+  // BackOffice-Web / NSS: click handlers on <div>/<span> menu items without a
+  // role or keyboard handler, icon-only buttons without a label, and effects
+  // that set state or read refs during render. Fixing them is a UI rewrite of
+  // ~7,000 lines of ported JSX, not a port; they stay visible as warnings and
+  // are worked off file by file, like the relaxed tsconfig.
+  "extends": ["../../.oxlintrc.json"],
+  "rules": {
+    "jsx-a11y/no-static-element-interactions": "warn",
+    "jsx-a11y/click-events-have-key-events": "warn",
+    "jsx-a11y/mouse-events-have-key-events": "warn",
+    "jsx-a11y/control-has-associated-label": "warn",
+    "jsx-a11y/label-has-associated-control": "warn",
+    "jsx-a11y/no-noninteractive-element-interactions": "warn",
+    "jsx-a11y/no-autofocus": "warn",
+    "react/set-state-in-effect": "warn",
+    "react/refs": "warn",
+    "react/purity": "warn",
+    "react/immutability": "warn",
+    "react/globals": "warn"
+  }
+}

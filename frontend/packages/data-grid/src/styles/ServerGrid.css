@@ -1,0 +1,272 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   @medicore/data-grid — ServerGrid.css: what stands round or instead of the
+   table (loading, failure, cards, the export bar, page numbers, print)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Read out, not drawn. */
+:where(.medicore-grid) .dg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── The first load ──────────────────────────────────────────────────────
+   The real table's header, search row and rows (Grid.css), with a bar in place
+   of each text, so nothing moves when the rows arrive. */
+
+:where(.medicore-grid) .grid-skeleton .grid-table-container {
+  overflow: hidden;
+}
+
+:where(.medicore-grid) .skeleton-bar {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-graphite-200);
+  animation: dg-pulse 1.6s ease-in-out infinite;
+}
+
+:where(.medicore-grid) .is-number .skeleton-bar {
+  margin-inline-start: auto;
+}
+
+:where(.medicore-grid) .skeleton-field {
+  display: block;
+  height: 26px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+/* ── A failed load ─────────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .error-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 40px 24px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+:where(.medicore-grid) .error-title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .error-message {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 20px;
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .dg-retry-button {
+  margin-top: 12px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .dg-button,
+:where(.medicore-grid) .filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-graphite-800);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .dg-button:hover,
+:where(.medicore-grid) .filter-button:hover {
+  background: var(--color-graphite-50);
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .dg-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:where(.medicore-grid) .dg-button.is-primary,
+:where(.medicore-grid) .filter-button.apply {
+  border-color: var(--color-pen-600);
+  background: var(--color-pen-600);
+  color: var(--color-surface);
+}
+
+:where(.medicore-grid) .dg-button.is-primary:hover,
+:where(.medicore-grid) .filter-button.apply:hover {
+  border-color: var(--color-pen-700);
+  background: var(--color-pen-700);
+  color: var(--color-surface);
+}
+
+/* Its words, not its box, line up with what stands above. */
+:where(.medicore-grid) .dg-button.is-quiet {
+  margin-inline-start: -5px;
+  padding: 0 4px;
+  border-color: transparent;
+  background: none;
+  color: var(--color-pen-700);
+}
+
+:where(.medicore-grid) .dg-button.is-quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── The grid's own export bar ─────────────────────────────────────────── */
+
+:where(.medicore-grid) .export-toolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-surface);
+}
+
+:where(.medicore-grid) .export-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--color-graphite-500);
+}
+
+/* ── Cards in place of rows ────────────────────────────────────────────── */
+
+.grid-cards:where(.medicore-grid) {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  overflow: auto;
+}
+
+:where(.medicore-grid) .grid-cards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+:where(.medicore-grid) .grid-cards-note {
+  display: block;
+  padding: 16px;
+  font-size: var(--text-xs);
+  color: var(--color-graphite-500);
+  text-align: center;
+}
+
+/* CardGrid's empty state is itself a grid root. */
+.grid-empty-state-content:where(.medicore-grid) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* ── Numbered pages ────────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .grid-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-graphite-600);
+}
+
+:where(.medicore-grid) .pagination-left,
+:where(.medicore-grid) .page-size-selector,
+:where(.medicore-grid) .pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:where(.medicore-grid) .pagination-controls {
+  gap: 2px;
+}
+
+:where(.medicore-grid) .pagination-button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-graphite-700);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .pagination-button:hover {
+  background: var(--color-graphite-100);
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .pagination-button.active {
+  background: var(--color-pen-50);
+  font-weight: 500;
+  color: var(--color-pen-700);
+}
+
+:where(.medicore-grid) .pagination-button:disabled {
+  background: none;
+  color: var(--color-graphite-300);
+  cursor: default;
+}
+
+/* Any touch screen, a tablet too (Grid.css). */
+@media (max-width: 640px), (pointer: coarse) {
+  :where(.medicore-grid) .skeleton-field,
+  :where(.medicore-grid) .dg-button,
+  :where(.medicore-grid) .filter-button,
+  :where(.medicore-grid) .pagination-button {
+    height: 40px;
+  }
+
+  :where(.medicore-grid) .pagination-button {
+    min-width: 40px;
+  }
+}
+
+/* ── Print ─────────────────────────────────────────────────────────────── */
+
+@media print {
+  :where(.medicore-grid) .grid-wrapper {
+    overflow: visible !important;
+    max-height: none !important;
+    box-shadow: none;
+    border: 1px solid var(--color-ink);
+  }
+
+  :where(.medicore-grid) .grid-stats,
+  :where(.medicore-grid) .grid-pagination {
+    display: none;
+  }
+}

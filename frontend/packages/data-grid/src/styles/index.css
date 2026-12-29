@@ -1,0 +1,13 @@
+/*
+ * @medicore/data-grid/styles.css — the grid's whole stylesheet, one import.
+ *
+ * G-13: the host imports this exactly once (e.g. `@import
+ * '@medicore/data-grid/styles.css';` in its Tailwind entry, after
+ * `@import '@medicore/theme/tokens.css'`). No component imports CSS any more;
+ * they used to, which put the grid's rules in the page twice.
+ *
+ * Every rule is scoped to `.medicore-grid` (G-7) and reads the theme's tokens.
+ */
+@import "./Grid.css";
+@import "./ServerGrid.css";
+@import "./Theme.css";

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "https://localhost:7080;http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "clinics": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5080",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Platform__Mode": "Multi",
+        "Platform__BaseDomain": "localhost",
+        "Platform__ClinicUrl": "http://{code}.{domain}:5173",
+        "Platform__SeedAdmin__Email": "owner@medicore.test",
+        "Platform__SeedAdmin__FullName": "Local Owner",
+        "Platform__SeedAdmin__Password": "Owner@12345-first",
+        "ConnectionStrings__Platform": "Host=localhost;Port=5544;Database=medicore_platform;Username=medicore;Password=medicore-dev-only"
+      }
+    }
+  }
+}

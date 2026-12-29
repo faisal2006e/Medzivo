@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // The command-line typecheck: tsconfig.json (fully strict), with the ported
+  // packages resolved to the declarations tsconfig.packages.json emits instead of
+  // their source — their port debt stays theirs (docs/07 §3) while every API the
+  // app calls on them is still checked. Editors use tsconfig.json directly, where
+  // each package file is owned by its own relaxed tsconfig.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@medicore/data-grid": ["./node_modules/.cache/package-types/data-grid/src/index.d.ts"],
+      "@medicore/data-export": ["./node_modules/.cache/package-types/data-export/src/index.d.ts"],
+      "@medicore/data-export/hooks": [
+        "./node_modules/.cache/package-types/data-export/src/hooks/index.d.ts",
+        "./node_modules/.cache/package-types/data-export/src/hooks/useExportModal.d.ts"
+      ],
+      "@medicore/data-export/modal": [
+        "./node_modules/.cache/package-types/data-export/src/ExportModal.d.ts"
+      ],
+      "@medicore/data-export/notification": [
+        "./node_modules/.cache/package-types/data-export/src/ExportNotification.d.ts"
+      ],
+      "@medicore/data-export/formats": [
+        "./node_modules/.cache/package-types/data-export/src/formats/index.d.ts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    /*
+     * PORT DEBT, deliberate and time-boxed (see packages/PORTING.md § Port debt).
+     *
+     * This code arrived from NewSchoolSystems (itself a port of BackOffice-Web)
+     * written under `strict: false`. Flipping strict in the same step as the
+     * port would mean refactoring ~540 KB of components while claiming their
+     * behaviour is unchanged — the one thing a port must not do. The regression
+     * suite lands first; strictness is then ratcheted per file:
+     *
+     *   1. `strictNullChecks`  (largest win, largest diff)
+     *   2. `noImplicitAny`     (the `any`s carried over from the source)
+     *   3. `noUncheckedIndexedAccess`
+     *
+     * Everything else in the workspace stays fully strict; the relaxation is
+     * scoped to the two ported packages.
+     */
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src", "vitest.config.ts"]
+}

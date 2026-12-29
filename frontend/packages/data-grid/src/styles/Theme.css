@@ -1,0 +1,510 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   @medicore/data-grid — Theme.css: what opens over the table (menus, the
+   filter panel, the column dialog, the fallback toast)
+
+   Loaded last. Drawn like the app's own menus and dialogs: white, one rule,
+   the theme's corner and shadow.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── The layer they are drawn on (GridPortal) ──────────────────────────────
+   On <body>, outside the table. No box of its own; it hands down the type. */
+
+.grid-portal:where(.medicore-grid) {
+  display: contents;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-graphite-800);
+}
+
+/* ── Menus (GridMenu) ──────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .grid-menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+:where(.medicore-grid) .grid-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 192px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  padding: 4px 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+
+:where(.medicore-grid) .grid-menu:focus-visible {
+  outline: none;
+}
+
+/* A menu that holds another must let it stand out over its own edge. */
+:where(.medicore-grid) .grid-menu:has(.custom-submenu-container) {
+  overflow: visible;
+}
+
+:where(.medicore-grid) .grid-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 14px;
+  color: var(--color-graphite-800);
+  text-align: start;
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .grid-menu-item:hover {
+  background: var(--dg-item-hover, var(--color-graphite-50));
+}
+
+:where(.medicore-grid) .grid-menu-item:focus-visible {
+  background: var(--dg-item-hover, var(--color-graphite-100));
+  outline: none;
+}
+
+:where(.medicore-grid) .grid-menu-item.is-danger {
+  color: var(--color-strike-700);
+}
+
+:where(.medicore-grid) .grid-menu-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .is-danger .grid-menu-icon {
+  color: inherit;
+}
+
+:where(.medicore-grid) .grid-menu-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where(.medicore-grid) .grid-menu-hint {
+  display: inline-flex;
+  padding-inline-start: 16px;
+  font-size: var(--text-xs);
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .grid-menu-divider {
+  height: 1px;
+  margin: 4px 0;
+  border: 0;
+  background: var(--color-rule-subtle);
+}
+
+:where(.medicore-grid) .custom-submenu-container {
+  position: relative;
+}
+
+:where(.medicore-grid) .context-menu-submenu {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: 100%;
+}
+
+:where(.medicore-grid) .context-menu-submenu[hidden] {
+  display: none;
+}
+
+/* ── The filter panel (portalled to <body>) ────────────────────────────── */
+
+.filter-dropdown-portal:where(.medicore-grid) {
+  position: fixed;
+  /* Over the host's dialogs (50), under the calendar of its date field (55). */
+  z-index: 54;
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-graphite-800);
+}
+
+:where(.medicore-grid) .filter-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+:where(.medicore-grid) .filter-dropdown-title {
+  overflow: hidden;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.medicore-grid) .filter-close-button,
+:where(.medicore-grid) .remove-condition-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-graphite-500);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .filter-close-button:hover,
+:where(.medicore-grid) .remove-condition-button:hover {
+  background: var(--color-graphite-100);
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .filter-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--color-field);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .filter-field:hover {
+  border-color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .filter-field:focus {
+  border-color: var(--color-pen-600);
+  box-shadow: 0 0 0 2px var(--color-pen-200);
+  outline: none;
+}
+
+:where(.medicore-grid) .filter-field::placeholder {
+  color: var(--color-graphite-500);
+}
+
+/* Room for the calendar button of the host's date field. */
+:where(.medicore-grid) .has-picker .filter-field {
+  padding-inline-end: 28px;
+}
+
+:where(.medicore-grid) .filter-logic-select {
+  width: auto;
+  margin-bottom: 8px;
+}
+
+:where(.medicore-grid) .filter-conditions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+:where(.medicore-grid) .filter-condition {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+:where(.medicore-grid) .filter-condition-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+:where(.medicore-grid) .add-condition-button {
+  margin-top: 8px;
+  padding: 4px 0;
+  font-weight: 500;
+  color: var(--color-pen-700);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .add-condition-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(.medicore-grid) .filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ── Choose columns ────────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .grid-dialog-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--color-graphite-950) 45%, transparent);
+}
+
+:where(.medicore-grid) .grid-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  max-width: 100%;
+  max-height: min(640px, 100%);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xl);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-graphite-800);
+  text-align: start;
+  white-space: normal;
+}
+
+:where(.medicore-grid) .grid-dialog:focus-visible {
+  outline: none;
+}
+
+:where(.medicore-grid) .grid-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px 24px;
+}
+
+[dir="rtl"] :where(.medicore-grid) .grid-dialog-head {
+  padding: 16px 24px 12px 16px;
+}
+
+:where(.medicore-grid) .grid-dialog-title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .grid-dialog-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 2px 24px 16px;
+}
+
+:where(.medicore-grid) .grid-dialog-body > .filter-field {
+  flex-shrink: 0;
+}
+
+/* The rows' hover tint reaches past the text to both sides. */
+:where(.medicore-grid) .grid-chooser-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -8px;
+  overflow-y: auto;
+}
+
+:where(.medicore-grid) .grid-chooser-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .grid-chooser-row:hover {
+  background: var(--color-graphite-50);
+}
+
+:where(.medicore-grid) .grid-chooser-row.chooser-drop-target {
+  background: var(--color-pen-100);
+}
+
+:where(.medicore-grid) .grid-chooser-name {
+  flex: 1;
+  min-width: 0;
+}
+
+:where(.medicore-grid) .grid-chooser-note {
+  font-size: var(--text-xs);
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .grid-chooser-grip {
+  display: inline-flex;
+  padding: 6px 2px;
+  color: var(--color-graphite-400);
+  cursor: grab;
+  touch-action: none;
+}
+
+:where(.medicore-grid) .grid-chooser-grip:hover {
+  color: var(--color-graphite-700);
+}
+
+:where(.medicore-grid) .grid-dialog-foot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--color-rule);
+}
+
+:where(.medicore-grid) .grid-dialog-gap {
+  flex: 1;
+}
+
+/* ── The fallback toast ──────────────────────────────────────────────────
+   Only drawn when the host passed no toast adapter (H-4). */
+
+:where(.medicore-grid) .dg-toast {
+  position: fixed;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 14px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  animation: dg-toast-in 0.16s ease-out backwards;
+}
+
+:where(.medicore-grid) .dg-toast-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: var(--color-pen-600);
+}
+
+:where(.medicore-grid) .dg-toast--success .dg-toast-icon {
+  color: var(--color-mark-600);
+}
+
+:where(.medicore-grid) .dg-toast--error .dg-toast-icon {
+  color: var(--color-strike-600);
+}
+
+:where(.medicore-grid) .dg-toast--warning .dg-toast-icon {
+  color: var(--color-flag-600);
+}
+
+:where(.medicore-grid) .dg-toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+:where(.medicore-grid) .dg-toast-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .dg-toast-message {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-graphite-600);
+}
+
+:where(.medicore-grid) .dg-toast-close {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  color: var(--color-graphite-500);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .dg-toast-close:hover {
+  color: var(--color-ink);
+}
+
+@keyframes dg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Any touch screen, a tablet too (Grid.css). */
+@media (max-width: 640px), (pointer: coarse) {
+  :where(.medicore-grid) .grid-menu-item,
+  :where(.medicore-grid) .grid-chooser-row {
+    min-height: 44px;
+  }
+
+  :where(.medicore-grid) .filter-field {
+    height: 40px;
+    font-size: 16px;
+  }
+
+  :where(.medicore-grid) .filter-close-button,
+  :where(.medicore-grid) .remove-condition-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  :where(.medicore-grid) .add-condition-button {
+    min-height: 40px;
+  }
+
+  /* The handle a finger drags; what it gains is taken from the row's own edge. */
+  :where(.medicore-grid) .grid-chooser-grip {
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-inline-end: -8px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* There is no room beside the menu: the second list opens under its item. */
+  :where(.medicore-grid) .context-menu-submenu {
+    position: static;
+    max-width: none;
+    padding: 0;
+    padding-inline-start: 16px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

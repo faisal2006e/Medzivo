@@ -1,0 +1,1225 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   @medicore/data-grid — Grid.css: the table (frame, header, rows, foot)
+
+   Rules for all three stylesheets of the package:
+     - everything is scoped to the grid: `:where(.medicore-grid) .part`, or
+       `.root:where(.medicore-grid)` for an element that IS a grid root
+       (`.main-grid-app`, `.grid-container`, and what is drawn on <body>:
+       `.grid-portal`, `.filter-dropdown-portal`). `:where()` adds no
+       specificity;
+     - colours, type and corners come from @medicore/theme/tokens.css;
+     - keyframes carry a `dg-` prefix so they cannot collide with the host's;
+     - sides are logical (`inline-start`), so a right-to-left page needs no
+       rules of its own.
+   ServerGrid.css holds what stands in for the table (loading, failure, cards);
+   Theme.css holds what opens over it (menus, dialogs, the toast).
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── The frame ───────────────────────────────────────────────────────────
+   No border, corner or shadow of its own: the page's frame owns those. */
+
+.main-grid-app:where(.medicore-grid) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-graphite-800);
+}
+
+.grid-container:where(.medicore-grid) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+}
+
+:where(.medicore-grid) .grid-wrapper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+:where(.medicore-grid) .grid-table-container {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-graphite-300) transparent;
+}
+
+/* ── Grouping and active filters ─────────────────────────────────────────
+   A strip above the header, there only while it has something to say (or a
+   heading is being dragged to it). */
+
+:where(.medicore-grid) .grid-drag-area {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-surface);
+}
+
+:where(.medicore-grid) .grid-drag-area.has-groups,
+:where(.medicore-grid) .grid-drag-area.has-filters,
+:where(.medicore-grid) .grid-drag-area.drag-active {
+  display: flex;
+}
+
+/* Opened by a drag alone, it lies over the first rows (its `top` is set as the
+   drag starts), so the headings stay where the pointer is. */
+:where(.medicore-grid) .grid-drag-area.drag-active:not(.has-groups):not(.has-filters) {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 11;
+}
+
+:where(.medicore-grid) .grid-drag-area.drag-over {
+  background: var(--color-pen-50);
+}
+
+:where(.medicore-grid) .drag-area-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+:where(.medicore-grid) .drag-text {
+  font-size: var(--text-xs);
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .drag-area-group-tag,
+:where(.medicore-grid) .active-filter-chip {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  height: 26px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-frame);
+  font-size: var(--text-xs);
+  color: var(--color-graphite-800);
+}
+
+:where(.medicore-grid) .drag-area-group-tag {
+  align-items: center;
+  padding-inline-start: 8px;
+}
+
+:where(.medicore-grid) .active-filter-chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-inline-start: 8px;
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .active-filter-chip-label:hover .active-filter-chip-detail {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* A long condition is cut short, the name of its column only when it would take
+   more than half. The button's title says all of it, and so does the filter it
+   opens. */
+:where(.medicore-grid) .active-filter-chip-field,
+:where(.medicore-grid) .active-filter-chip-detail {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.medicore-grid) .active-filter-chip-field {
+  flex-shrink: 0;
+  max-width: 50%;
+  font-weight: 500;
+}
+
+:where(.medicore-grid) .active-filter-chip-detail {
+  max-width: 420px;
+}
+
+:where(.medicore-grid) .drag-area-group-remove,
+:where(.medicore-grid) .active-filter-chip-remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 24px;
+  color: var(--color-graphite-500);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .drag-area-group-remove:hover,
+:where(.medicore-grid) .active-filter-chip-remove:hover {
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .drag-area-clear-all {
+  height: 26px;
+  padding: 0 6px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-pen-700);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .drag-area-clear-all:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── The table ─────────────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .grid-table,
+:where(.medicore-grid) .grid-footer-table {
+  min-width: max-content;
+  /* Not collapsed: a collapsed border belongs to the table, and scrolls away
+     from under a sticky heading. */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.medicore-grid) .grid-table.fixed-layout {
+  table-layout: fixed;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .grid-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+:where(.medicore-grid) .grid-table thead th {
+  background: var(--color-frame);
+  font-weight: 500;
+}
+
+:where(.medicore-grid) .grid-header-cell {
+  position: relative;
+  height: 34px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: var(--text-xs);
+  color: var(--color-graphite-600);
+  text-align: start;
+  vertical-align: middle;
+  /* A pointer drag on the heading reorders the columns. */
+  touch-action: none;
+  user-select: none;
+}
+
+:where(.medicore-grid) .grid-table thead .grid-check-cell {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* One line under the whole header: with a search row, that is where it goes. */
+:where(.medicore-grid) .grid-table thead:has(.header-search-row) .grid-header-cell,
+:where(.medicore-grid) .grid-table thead:has(.header-search-row) .grid-check-cell:not(.header-search-cell) {
+  border-bottom: 0;
+}
+
+:where(.medicore-grid) .header-content {
+  display: flex;
+  min-width: 0;
+}
+
+:where(.medicore-grid) .grid-header-cell.is-number .header-content {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+:where(.medicore-grid) .grid-header-cell.is-actions .header-content {
+  justify-content: center;
+}
+
+:where(.medicore-grid) .header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  line-height: 15px;
+}
+
+/* A number's heading ends where its figures end; its arrow stands before it. */
+:where(.medicore-grid) .grid-header-cell.is-number .header-title {
+  flex-direction: row-reverse;
+}
+
+:where(.medicore-grid) .header-title.sortable {
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .header-title.sortable:hover {
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .header-title:focus-visible {
+  outline-offset: 1px;
+}
+
+/* Two lines, then an ellipsis; the cell's title holds the whole name. */
+:where(.medicore-grid) .header-label {
+  display: -webkit-box;
+  overflow: hidden;
+  min-width: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+}
+
+:where(.medicore-grid) .header-filter-indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-pen-600);
+}
+
+:where(.medicore-grid) .sort-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-pen-700);
+}
+
+/* The arrows of the other columns show on hover or focus only, in the cell's
+   own padding: held in the flow they would take the words' room. */
+:where(.medicore-grid) .sort-icon:not(.is-sorted) {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 2px;
+  align-items: center;
+  background: var(--color-frame);
+  color: var(--color-graphite-500);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where(.medicore-grid) .grid-header-cell.is-number .sort-icon:not(.is-sorted) {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+:where(.medicore-grid) .grid-header-cell:hover .sort-icon:not(.is-sorted),
+:where(.medicore-grid) .header-title:focus-visible .sort-icon:not(.is-sorted) {
+  opacity: 1;
+}
+
+/* The way into the column menu, on hover and for the Tab key; a finger rests on
+   the heading instead. It stands before the resize handle, and before a number's
+   heading, where the words are not. It takes no room from them. Only where the
+   column is just as wide as its name do the words give way, while pointed at, so
+   that the arrow of a sorted column stays in sight. */
+:where(.medicore-grid) .header-menu-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 22px;
+  margin-block: auto;
+  border-radius: var(--radius-sm);
+  background: var(--color-frame);
+  color: var(--color-graphite-500);
+  cursor: pointer;
+  opacity: 0;
+}
+
+:where(.medicore-grid) .grid-header-cell.is-number .header-menu-button {
+  inset-inline-start: 1px;
+  inset-inline-end: auto;
+  width: 15px;
+}
+
+:where(.medicore-grid) .header-menu-button:hover,
+:where(.medicore-grid) .header-menu-button[aria-expanded="true"] {
+  background: var(--color-graphite-200);
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .grid-header-cell:hover .header-menu-button,
+:where(.medicore-grid) .grid-header-cell:has(:focus-visible) .header-menu-button,
+:where(.medicore-grid) .header-menu-button[aria-expanded="true"] {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  /* Beside the button, not under it. */
+  :where(.medicore-grid) .sort-icon:not(.is-sorted) {
+    inset-inline-end: 25px;
+  }
+
+  :where(.medicore-grid) .grid-header-cell.is-number .sort-icon:not(.is-sorted) {
+    inset-inline-start: 17px;
+    inset-inline-end: auto;
+  }
+
+  :where(.medicore-grid) .grid-header-cell:hover:has(.is-sorted) .header-content {
+    padding-inline-end: 13px;
+  }
+
+  :where(.medicore-grid) .grid-header-cell.is-number:hover:has(.is-sorted) .header-content {
+    padding-inline: 5px 0;
+  }
+}
+
+/* Being moved, and where it would land. */
+:where(.medicore-grid) .grid-table thead .grid-header-cell.dragging {
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .grid-table thead .grid-header-cell.drag-over,
+:where(.medicore-grid) .grid-table thead .grid-header-cell.pointer-drop-target {
+  background: var(--color-pen-100);
+}
+
+:where(.medicore-grid) .resize-handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 7px;
+  cursor: col-resize;
+}
+
+:where(.medicore-grid) .resize-handle::after {
+  position: absolute;
+  inset-block: 9px;
+  inset-inline-end: 0;
+  width: 1px;
+  background: var(--color-rule-strong);
+  content: "";
+  opacity: 0;
+}
+
+:where(.medicore-grid) .grid-table thead tr:hover .resize-handle::after {
+  opacity: 1;
+}
+
+:where(.medicore-grid) .resize-handle:hover::after {
+  width: 2px;
+  background: var(--color-pen-500);
+}
+
+/* Bands over groups of columns. */
+:where(.medicore-grid) .grid-header-group-cell {
+  height: 30px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--color-rule);
+  border-inline-start: 1px solid var(--color-rule);
+  font-size: var(--text-xs);
+  color: var(--color-graphite-600);
+  text-align: center;
+}
+
+:where(.medicore-grid) .grid-header-group-cell:first-child {
+  border-inline-start: 0;
+}
+
+:where(.medicore-grid) .grid-band-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .grid-band-toggle:hover {
+  color: var(--color-ink);
+}
+
+/* ── The column search row ─────────────────────────────────────────────── */
+
+:where(.medicore-grid) .header-search-cell {
+  position: relative;
+  padding: 0 4px 6px;
+  border-bottom: 1px solid var(--color-rule);
+  text-align: start;
+}
+
+:where(.medicore-grid) .header-search-input-container {
+  position: relative;
+  width: 100%;
+}
+
+:where(.medicore-grid) .header-search-input,
+:where(.medicore-grid) .header-search-bool {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 26px;
+  margin: 0;
+  padding: 0 7px;
+  border: 1px solid var(--color-field);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--color-ink);
+  text-align: start;
+}
+
+:where(.medicore-grid) .header-search-input:hover,
+:where(.medicore-grid) .header-search-bool:hover {
+  border-color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .header-search-input:focus,
+:where(.medicore-grid) .header-search-bool:focus-visible {
+  border-color: var(--color-pen-600);
+  box-shadow: 0 0 0 2px var(--color-pen-200);
+  outline: none;
+}
+
+:where(.medicore-grid) .header-search-input::placeholder,
+:where(.medicore-grid) .header-search-bool--none {
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .header-search-bool {
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .header-search-input.has-value,
+:where(.medicore-grid) .header-search-input.is-searching {
+  padding-inline-end: 24px;
+}
+
+:where(.medicore-grid) .has-picker .header-search-input {
+  padding-inline: 5px 24px;
+}
+
+/* Room for the clear button beside the calendar's, and for a whole date in a
+   column of 115px: a day without the last figure of its year is another day. */
+:where(.medicore-grid) .has-picker .header-search-input.has-value {
+  padding-inline: 4px 33px;
+}
+
+/* The figures end where the column's do; no spinner arrows in the way. */
+:where(.medicore-grid) .header-search-input.is-number {
+  appearance: textfield;
+  text-align: end;
+}
+
+:where(.medicore-grid) .header-search-input.is-number::-webkit-inner-spin-button {
+  display: none;
+}
+
+:where(.medicore-grid) .header-search-clear,
+:where(.medicore-grid) .header-search-spinner {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 100%;
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .has-picker .header-search-clear,
+:where(.medicore-grid) .has-picker .header-search-spinner {
+  inset-inline-end: 21px;
+  width: 16px;
+}
+
+:where(.medicore-grid) .header-search-clear {
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .header-search-clear:hover {
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .header-search-spinner svg,
+:where(.medicore-grid) .dg-spinner {
+  animation: dg-spin 1s linear infinite;
+}
+
+:where(.medicore-grid) .header-search-disabled {
+  height: 26px;
+}
+
+/* ── Rows ──────────────────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .grid-row {
+  background: var(--color-surface);
+  /* A row reached with the arrow keys stops below the sticky header. */
+  scroll-margin-block: 76px 8px;
+}
+
+/* A cell shows its row's colour, and hides what scrolls behind a pinned one. */
+:where(.medicore-grid) .grid-cell {
+  height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-rule-subtle);
+  background: inherit;
+  font-size: var(--text-sm);
+  line-height: 20px;
+  color: var(--color-graphite-800);
+  text-align: start;
+  vertical-align: middle;
+}
+
+:where(.medicore-grid) .grid-cell.is-number {
+  text-align: end;
+}
+
+:where(.medicore-grid) .grid-row:hover {
+  background: var(--color-graphite-50);
+}
+
+/* The row whose menu is open, wherever the pointer has gone. */
+:where(.medicore-grid) .grid-row.is-menu-open {
+  background: var(--color-graphite-50);
+}
+
+/* The row a click chose (`getRowClassName` → "grid-row-selected"). */
+:where(.medicore-grid) .grid-row.grid-row-selected,
+:where(.medicore-grid) .grid-row.grid-row-selected:hover {
+  background: var(--color-pen-50);
+}
+
+:where(.medicore-grid) .grid-row:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The room round the text is for a focus ring, which is cut at this box's edge. */
+:where(.medicore-grid) .cell-content {
+  display: block;
+  margin: -3px -4px;
+  padding: 3px 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* On a right-to-left page a phone number or a blood group is still read from the
+   left: "+92 321…" and "AB-", not "…321 92+" and "-AB". The cell keeps its side. */
+[dir="rtl"] :where(.medicore-grid) .cell-content {
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"] :where(.medicore-grid) .is-number > .cell-content {
+  text-align: left;
+}
+
+/* ── The row's own menu ────────────────────────────────────────────────────
+   A button at the end of the first column: on hover, for the Tab key, and while
+   its menu is open. */
+
+:where(.medicore-grid) .grid-cell.has-menu-button {
+  position: relative;
+}
+
+:where(.medicore-grid) .row-menu-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-block: auto;
+  border-radius: var(--radius-sm);
+  color: var(--color-graphite-600);
+  cursor: pointer;
+  opacity: 0;
+}
+
+/* A number stands at the end of its cell, so the button is at the start. */
+:where(.medicore-grid) .is-number > .row-menu-button {
+  inset-inline-start: 4px;
+  inset-inline-end: auto;
+}
+
+:where(.medicore-grid) .row-menu-button:hover,
+:where(.medicore-grid) .row-menu-button[aria-expanded="true"] {
+  background: var(--color-graphite-200);
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .grid-row:hover .row-menu-button,
+:where(.medicore-grid) .grid-row:focus-visible .row-menu-button,
+:where(.medicore-grid) .grid-row:has(:focus-visible) .row-menu-button,
+:where(.medicore-grid) .grid-row.is-menu-open .row-menu-button {
+  opacity: 1;
+}
+
+/* The button's room. The column is drawn that much wider for it (drawnWidth.ts), so
+   the words keep their own width and stay clear of it. */
+@media (hover: hover) {
+  :where(.medicore-grid) .has-menu-button > .cell-content {
+    margin-inline-end: 16px;
+  }
+
+  :where(.medicore-grid) .has-menu-button.is-number > .cell-content {
+    margin-inline: 16px -4px;
+  }
+}
+
+:where(.medicore-grid) .cell-content.editable {
+  cursor: text;
+}
+
+:where(.medicore-grid) .cell-content :focus-visible {
+  outline-offset: 1px;
+}
+
+:where(.medicore-grid) .cell-content mark {
+  border-radius: 2px;
+  background: var(--color-flag-100);
+  color: inherit;
+}
+
+/* An identifier is set like the rest: the face tells 0 from O by itself. */
+:where(.medicore-grid) .cell-mono,
+:where(.medicore-grid) [data-mono="true"] {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.medicore-grid) .cell-link {
+  color: var(--color-pen-700);
+}
+
+:where(.medicore-grid) .cell-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+:where(.medicore-grid) .cell-editor {
+  width: 100%;
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid var(--color-pen-600);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+/* Row actions: grey until pointed at. */
+:where(.medicore-grid) .action-buttons-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+:where(.medicore-grid) .action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-graphite-500);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .action-button:hover {
+  background: var(--color-graphite-100);
+  color: var(--color-ink);
+}
+
+/* ── Columns that stay while the others scroll ─────────────────────────── */
+
+:where(.medicore-grid) .grid-check-cell {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 5;
+  width: 50px;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+:where(.medicore-grid) .grid-cell.pinned-left,
+:where(.medicore-grid) .grid-header-cell.pinned-left,
+:where(.medicore-grid) .header-search-cell.pinned-left {
+  position: sticky;
+  z-index: 4;
+  border-inline-end: 1px solid var(--color-rule);
+}
+
+:where(.medicore-grid) .grid-table input[type="checkbox"],
+:where(.medicore-grid) .grid-dialog input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1px solid var(--color-graphite-400);
+  border-radius: var(--radius-sm);
+  appearance: none;
+  background: var(--color-surface) center / contain no-repeat;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .grid-table input[type="checkbox"]:hover,
+:where(.medicore-grid) .grid-dialog input[type="checkbox"]:hover {
+  border-color: var(--color-pen-600);
+}
+
+:where(.medicore-grid) .grid-table input[type="checkbox"]:checked,
+:where(.medicore-grid) .grid-table input[type="checkbox"]:indeterminate,
+:where(.medicore-grid) .grid-dialog input[type="checkbox"]:checked {
+  border-color: var(--color-pen-600);
+  background-color: var(--color-pen-600);
+}
+
+:where(.medicore-grid) .grid-table input[type="checkbox"]:checked,
+:where(.medicore-grid) .grid-dialog input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath d='M12.2 4.8a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4 0l-2-2a1 1 0 0 1 1.4-1.4l1.3 1.3 4.3-4.3a1 1 0 0 1 1.4 0Z'/%3E%3C/svg%3E");
+}
+
+:where(.medicore-grid) .grid-table input[type="checkbox"]:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Crect x='4' y='7' width='8' height='2' rx='1'/%3E%3C/svg%3E");
+}
+
+/* ── Groups, subtotals and the grand total ─────────────────────────────── */
+
+:where(.medicore-grid) .grid-group-header-cell {
+  padding: 0;
+  border-bottom: 1px solid var(--color-rule-subtle);
+  background: var(--color-frame);
+}
+
+:where(.medicore-grid) .group-header-content {
+  position: sticky;
+  inset-inline-start: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .group-header-content:focus-visible {
+  outline-offset: -2px;
+}
+
+:where(.medicore-grid) .group-header-icon {
+  display: inline-flex;
+  color: var(--color-graphite-500);
+}
+
+[dir="rtl"] :where(.medicore-grid) .group-header-icon {
+  transform: scaleX(-1);
+}
+
+:where(.medicore-grid) [aria-expanded="true"] > .group-header-icon {
+  transform: rotate(90deg);
+}
+
+:where(.medicore-grid) .grid-group-footer-row,
+:where(.medicore-grid) .grid-grand-total-row {
+  background: var(--color-frame);
+  font-weight: 500;
+}
+
+:where(.medicore-grid) .grid-grand-total-row {
+  font-weight: 600;
+}
+
+:where(.medicore-grid) .grid-grand-total-row > .grid-cell {
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+/* ── Nothing to show ───────────────────────────────────────────────────── */
+
+:where(.medicore-grid) .grid-empty-row > td {
+  vertical-align: middle;
+}
+
+:where(.medicore-grid) .grid-empty-state-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 40px 16px;
+  text-align: center;
+}
+
+:where(.medicore-grid) .grid-empty-message {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .dg-empty-icon {
+  display: inline-flex;
+  color: var(--color-graphite-400);
+}
+
+:where(.medicore-grid) .grid-clear-filters {
+  padding: 4px 6px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-pen-700);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .grid-clear-filters:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── The foot: totals, and the count ───────────────────────────────────── */
+
+:where(.medicore-grid) .grid-fixed-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  flex-shrink: 0;
+  background: var(--color-surface);
+}
+
+/* Moves with the table above it, which has the scrollbar. */
+:where(.medicore-grid) .grid-footer-aggregation-wrapper {
+  overflow: auto hidden;
+  border-top: 1px solid var(--color-rule);
+  scrollbar-width: none;
+}
+
+:where(.medicore-grid) .grid-footer-cell {
+  height: 34px;
+  padding: 0 12px;
+  background: var(--color-frame);
+  font-size: var(--text-sm);
+  text-align: start;
+  vertical-align: middle;
+}
+
+:where(.medicore-grid) .aggregate-display {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+:where(.medicore-grid) .grid-footer-cell.is-number .aggregate-display {
+  justify-content: flex-end;
+}
+
+:where(.medicore-grid) .aggregate-label {
+  font-size: var(--text-xs);
+  color: var(--color-graphite-500);
+}
+
+:where(.medicore-grid) .aggregate-value {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .grid-records-info-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-height: 34px;
+  padding: 3px 12px;
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-graphite-600);
+}
+
+:where(.medicore-grid) .records-info-left,
+:where(.medicore-grid) .records-info-center,
+:where(.medicore-grid) .records-info-right,
+:where(.medicore-grid) .page-navigation,
+:where(.medicore-grid) .footer-stats-inline,
+:where(.medicore-grid) .rows-per-page-label {
+  display: flex;
+  align-items: center;
+}
+
+:where(.medicore-grid) .records-info-right {
+  gap: 16px;
+}
+
+:where(.medicore-grid) .footer-stats-inline {
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+
+:where(.medicore-grid) .footer-stat-item {
+  display: inline-flex;
+  gap: 6px;
+}
+
+:where(.medicore-grid) .footer-stat-value {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .page-navigation {
+  gap: 2px;
+}
+
+:where(.medicore-grid) .page-info {
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+:where(.medicore-grid) .page-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  color: var(--color-graphite-600);
+  cursor: pointer;
+}
+
+:where(.medicore-grid) .page-nav-btn:hover {
+  background: var(--color-graphite-100);
+  color: var(--color-ink);
+}
+
+:where(.medicore-grid) .page-nav-btn:disabled {
+  background: none;
+  color: var(--color-graphite-300);
+  cursor: default;
+}
+
+[dir="rtl"] :where(.medicore-grid) .page-nav-btn svg {
+  transform: scaleX(-1);
+}
+
+:where(.medicore-grid) .rows-per-page-label {
+  gap: 8px;
+}
+
+:where(.medicore-grid) .rows-per-page-select,
+:where(.medicore-grid) .page-size-select {
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid var(--color-field);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+}
+
+/* The next page is on its way: a quiet line under the last row. */
+:where(.medicore-grid) .infinite-scroll-loader {
+  position: sticky;
+  inset-inline-start: 0;
+}
+
+:where(.medicore-grid) .infinite-scroll-loader-bar {
+  height: 2px;
+  background: var(--color-pen-300);
+  animation: dg-pulse 1.6s ease-in-out infinite;
+}
+
+/* ── On a phone ──────────────────────────────────────────────────────────
+   Still a table. Grid.tsx keeps the first column in place at this width. */
+
+@media (max-width: 640px) {
+  /* On a line of its own there: it starts where the other lines do. */
+  :where(.medicore-grid) .drag-area-clear-all {
+    padding-inline: 0;
+  }
+
+  :where(.medicore-grid) .grid-header-cell {
+    padding-inline: 10px;
+    /* A finger here scrolls the list; the column menu does the rest. */
+    touch-action: auto;
+  }
+
+  :where(.medicore-grid) .grid-cell {
+    padding-inline: 10px;
+  }
+}
+
+/* ── Under a finger ──────────────────────────────────────────────────────
+   Any touch screen, a tablet too: room for a finger, and 16px in a field, below
+   which the browser zooms the page when the box is tapped. */
+
+@media (max-width: 640px), (pointer: coarse) {
+  :where(.medicore-grid) .grid-header-cell {
+    height: 40px;
+  }
+
+  :where(.medicore-grid) .grid-cell {
+    height: 44px;
+  }
+
+  :where(.medicore-grid) .grid-row {
+    scroll-margin-block-start: 92px;
+  }
+
+  :where(.medicore-grid) .header-search-input,
+  :where(.medicore-grid) .header-search-bool {
+    height: 40px;
+    font-size: 16px;
+    line-height: 38px;
+  }
+
+  /* A chosen day stands whole beside the calendar button (drawnWidth.ts keeps
+     the column wide enough). The calendar both changes and clears it, so it does
+     without a second button. */
+  :where(.medicore-grid) .has-picker .header-search-input.has-value {
+    padding-inline: 4px 26px;
+  }
+
+  :where(.medicore-grid) .has-picker .header-search-clear,
+  :where(.medicore-grid) .has-picker .header-search-spinner {
+    display: none;
+  }
+
+  /* "DD/MM/YYYY" whole beside the calendar button. */
+  :where(.medicore-grid) .has-picker .header-search-input::placeholder {
+    font-size: var(--text-xs);
+  }
+
+  :where(.medicore-grid) .header-search-disabled {
+    height: 40px;
+  }
+
+  :where(.medicore-grid) .header-search-clear {
+    width: 32px;
+  }
+
+  :where(.medicore-grid) .header-search-input.has-value {
+    padding-inline-end: 34px;
+  }
+
+  :where(.medicore-grid) .grid-table input[type="checkbox"],
+  :where(.medicore-grid) .grid-dialog input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  :where(.medicore-grid) .action-button,
+  :where(.medicore-grid) .page-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  :where(.medicore-grid) .group-header-content,
+  :where(.medicore-grid) .grid-clear-filters {
+    min-height: 40px;
+  }
+
+  :where(.medicore-grid) .drag-area-group-tag,
+  :where(.medicore-grid) .active-filter-chip,
+  :where(.medicore-grid) .drag-area-clear-all {
+    height: 40px;
+  }
+
+  :where(.medicore-grid) .drag-area-group-remove,
+  :where(.medicore-grid) .active-filter-chip-remove {
+    width: 40px;
+  }
+
+  :where(.medicore-grid) .rows-per-page-select,
+  :where(.medicore-grid) .page-size-select {
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* Nothing to hover with: the finger rests on the row or the heading and the menu
+   opens there (interaction/longPress.ts), without the browser's own. Nobody can see
+   that, so a row's button is always drawn, as large as a finger; not where the menu
+   only opens the row, for a tap does (rowMenu.ts). Its room: drawnWidth.ts. */
+@media (hover: none) {
+  :where(.medicore-grid) .header-menu-button,
+  :where(.medicore-grid) .only-opens > .row-menu-button {
+    display: none;
+  }
+
+  :where(.medicore-grid) .row-menu-button {
+    inset-inline-end: 0;
+    width: 40px;
+    height: 40px;
+    opacity: 1;
+  }
+
+  :where(.medicore-grid) .is-number > .row-menu-button {
+    inset-inline-start: 0;
+  }
+
+  :where(.medicore-grid) .has-menu-button:not(.only-opens) > .cell-content {
+    margin-inline-end: 28px;
+  }
+
+  :where(.medicore-grid) .has-menu-button.is-number:not(.only-opens) > .cell-content {
+    margin-inline: 28px -4px;
+  }
+}
+
+@media (pointer: coarse) {
+  /* The calendar button is 40px wide there. */
+  :where(.medicore-grid) .has-picker .header-search-input.has-value {
+    padding-inline: 4px 38px;
+  }
+
+  :where(.medicore-grid) .grid-row.has-row-menu,
+  :where(.medicore-grid) .grid-header-cell {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@media print {
+  :where(.medicore-grid) .row-menu-button,
+  :where(.medicore-grid) .header-menu-button {
+    display: none;
+  }
+}
+
+@keyframes dg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dg-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
