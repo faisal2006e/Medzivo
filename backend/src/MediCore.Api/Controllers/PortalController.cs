@@ -21,7 +21,8 @@ public sealed class PortalController(PortalService portal, LoginThrottle throttl
     [AllowedWhenReadOnly]
     public async Task<NoContentResult> Login(PortalLogin request, CancellationToken cancellationToken)
     {
-        throttle.EnsureAllowed(HttpContext.Connection.RemoteIpAddress?.ToString(), "portal:" + request.Login, tenant.Scope);
+        // The name goes in by itself: it is trimmed there, so spaces before it do not make it another name.
+        throttle.EnsureAllowed(HttpContext.Connection.RemoteIpAddress?.ToString(), request.Login ?? string.Empty, tenant.Scope + "portal:");
         var (token, expiresAt) = await portal.LoginAsync(request, cancellationToken);
         PortalCookie.Write(Response, token, expiresAt);
         return NoContent();

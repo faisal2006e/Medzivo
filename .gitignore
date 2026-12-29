@@ -13,17 +13,23 @@ artifacts/
 coverage/
 *.coverage
 *.trx
+*.binlog
 logs/
 **/App_Data/
+**/PublishProfiles/
 backend/src/MediCore.Api/wwwroot/
 backend/src/MediCore.Api/storage/
 appsettings.*.local.json
+appsettings.Production.json
 
 # ---- Node / frontend ----
 node_modules/
 dist/
 *.tsbuildinfo
 .vite/
+.eslintcache
+npm-debug.log*
+pnpm-debug.log*
 frontend/apps/web/test-results/
 frontend/apps/web/playwright-report/
 .pnpm-store/
@@ -32,12 +38,31 @@ frontend/apps/web/playwright-report/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+.claude/settings.local.json
+.claude/worktrees/
 *.swp
+*.tmp
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-# ---- Secrets ----
+# ---- Secrets: never in git ----
 .env
 .env.*
 !.env.example
+secrets.json
+portal-owner.txt
 *.pfx
+*.p12
+*.pem
+*.key
+
+# ---- Databases, backups and logs: they hold patients' records ----
+*.dump
+*.bak
+*.backup
+*.sql.gz
+*.log
+nightly-*.zip
+before-*.zip
+app_offline.htm

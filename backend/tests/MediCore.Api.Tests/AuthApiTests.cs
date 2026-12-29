@@ -164,5 +164,15 @@ public sealed class AuthApiTests(ApiFactory factory) : IClassFixture<ApiFactory>
         // A different username from the same address is not throttled.
         await client.PostAsJsonAsync("/api/auth/login", new { username = "someone-else", password = "nope" }, TestContext.Current.CancellationToken)
             .FailAsync(HttpStatusCode.Unauthorized, ErrorCodes.InvalidCredentials);
+
+        // Patients have the same limit under a count of their own, and spaces round the name make no new name of it.
+        foreach (var login in new[] { "ratelimited", " ratelimited", "  ratelimited", "\tratelimited", "RateLimited " })
+        {
+            await client.PostAsJsonAsync("/api/portal/login", new { login, password = "nope" }, TestContext.Current.CancellationToken)
+                .FailAsync(HttpStatusCode.Unauthorized, ErrorCodes.InvalidCredentials);
+        }
+
+        using var another = await client.PostAsJsonAsync("/api/portal/login", new { login = "   ratelimited", password = "nope" }, TestContext.Current.CancellationToken);
+        another.StatusCode.ShouldBe(HttpStatusCode.TooManyRequests);
     }
 }
